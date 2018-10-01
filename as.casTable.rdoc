@@ -1,0 +1,43 @@
+= as.casTable
+Uploads an Object to a CAS Table.
+== Description
+Uploads an R data frame to CAS and returns a CASTable object. The CASTable object is a reference in R (the client) to the in-memory table that is in CAS (the server).
+
+== Usage
+    as.casTable(conn, df, casOut = "")
+== Arguments
+==== conn 
+A CAS object that represents a connection and session in CAS.
+==== df
+A data.frame object with the data to upload to CAS.
+==== casOut 
+An optional character or list. If you specify a string, then the string is used as the in-memory table name. A list can be used to specify properties for the in-memory table as follows: 
+=====name 
+An optional character that speciﬁes the name for the in-memory table. By default, the name of the data frame is used.
+=====caslib 
+An optional character that speciﬁes the caslib. Specify this parameter to override the active caslib.
+=====label 
+An optional character thatspeciﬁes a descriptive label for the data.
+=====replace
+An optional logical. When set to TRUE, you can replace an existing in-memory table with the same name in the same caslib. The default value is FALSE.
+=====promote 
+An optional logical. When set to TRUE, the in-memory table has global scope and can be available to other CAS sessions (subject to access controls). The default value is FALSE and the in-memory table has sessionscopesothatitisaccessiblewiththesessionthatuploadedthetable only. Session-scope tables are ideal for data analysis. Global-scope tables are better suited for reporting.
+=====replication 
+An optional numeric that speciﬁes the number of redundant copies of in-memory blocks. This parameter applies to distributed servers only. The default value is 1.
+
+== Value
+CASTable
+
+== Examples
+    ## Not run: 
+    s            <- CAS('cloud.example.com', 5570) 
+    irisct       <- as.casTable(s, iris)
+
+    # Specify a name for the in-memory table. 
+    mtcarsct     <- as.casTable(s, mtcars, casOut="mtcarsct")
+
+    # Avoid replacing an existing in-memory table. 
+    mtcarsct     <- as.casTable(s, mtcars, casOut=list(name="mtcarsct", replace=FALSE))
+
+    ## End(Not run)
+
